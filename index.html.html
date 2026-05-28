@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalcuCS | Calculus Computing System</title>
+    <style>
+        :root {
+            --navy: #10182f;
+            --blue: #2563eb;
+            --purple: #7c3aed;
+            --pink: #ec4899;
+            --bg: #f3f7ff;
+            --line: #dbe4f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --green: #16a34a;
+            --orange: #f59e0b;
+            --red: #dc2626
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: radial-gradient(circle at 10% 0%, rgba(236, 72, 153, .16), transparent 25%), radial-gradient(circle at 90% 0%, rgba(124, 58, 237, .16), transparent 25%), var(--bg);
+            color: var(--text)
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255, 255, 255, .9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(219, 228, 240, .9)
+        }
+
+        .nav-inner {
+            max-width: 1240px;
+            margin: auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 23px;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4px;
+            flex-wrap: nowrap;
+            margin-left: 12px;
+        }
+
+        .nav-links a {
+            color: #334155;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 8px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background: #eef4ff;
+            color: var(--blue)
+        }
+
+        .search-box {
+            width: 220px;
+            flex: 0 0 220px;
+        }
+
+        .search-box input {
+            width: 100%;
+            margin: 0;
+            padding: 10px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: #f8fbff;
+            font-size: 14px
+        }
+
+        @media(max-width:900px) {
+            .nav-inner {
+                max-width: 1240px;
+                margin: auto;
+                padding: 14px 22px;
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+
+            .search-box {
+                width: 220px;
+                flex: 0 0 220px;
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 4px;
+                flex-wrap: nowrap;
+                margin-left: 12px;
+            }
+        }
+
+        .hero {
+            background: radial-gradient(circle at 20% 10%, rgba(236, 72, 153, .35), transparent 25%), radial-gradient(circle at 85% 10%, rgba(56, 189, 248, .35), transparent 25%), linear-gradient(135deg, #0f172a, #312e81, #1d4ed8);
+            color: white;
+            padding: 70px 22px 50px
+        }
+
+        .hero-grid {
+            max-width: 1240px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 32px;
+            align-items: center
+        }
+
+        @media(max-width:920px) {
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, .14);
+            border: 1px solid rgba(255, 255, 255, .24);
+            color: white;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 18px
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 56px;
+            line-height: 1.05;
+            letter-spacing: -1px
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #f9a8d4, #c4b5fd, #93c5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 780px;
+            color: #e2e8f0
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px
+        }
+
+        .hero-actions a {
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 999px;
+            font-weight: 800
+        }
+
+        .primary-link {
+            background: white;
+            color: var(--blue)
+        }
+
+        .secondary-link {
+            color: white;
+            border: 1px solid rgba(255, 255, 255, .35)
+        }
+
+        .hero-panel {
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .24);
+            border-radius: 28px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 22px 55px rgba(0, 0, 0, .24)
+        }
+
+        .hero-panel h3 {
+            margin-top: 0;
+            color: white
+        }
+
+        .panel-item {
+            display: grid;
+            grid-template-columns: 145px 1fr;
+            gap: 14px;
+            align-items: start;
+            background: rgba(255, 255, 255, .1);
+            border-radius: 16px;
+            padding: 13px;
+            margin-top: 10px
+        }
+
+        .panel-item b {
+            color: white;
+            min-width: 0
+        }
+
+        .panel-item span {
+            color: #cbd5e1;
+            font-size: 14px;
+            min-width: 0
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: auto;
+            padding: 26px 22px
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .95);
+            border: 1px solid rgba(219, 228, 240, .9);
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 14px 40px rgba(15, 23, 42, .08)
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: 410px 1fr;
+            gap: 24px;
+            align-items: start
+        }
+
+        @media(max-width:1000px) {
+            .app-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        h2,
+        h3 {
+            color: #1e293b
+        }
+
+        h2 {
+            margin-top: 0
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: 800;
+            color: #1e293b
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            margin-top: 8px;
+            font-size: 16px;
+            font-family: inherit
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, .12)
+        }
+
+        button {
+            border: none;
+            color: white;
+            font-weight: 900;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue))
+        }
+
+        button:hover {
+            filter: brightness(.96)
+        }
+
+        .help {
+            background: linear-gradient(135deg, #fff5fb, #f5f3ff, #eff6ff);
+            border: 1px solid #e9d5ff;
+            color: #475569;
+            padding: 13px;
+            border-radius: 16px;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-top: 12px
+        }
+
+        .example-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-top: 10px
+        }
+
+        .example-grid button {
+            margin: 0;
+            padding: 10px;
+            font-size: 14px;
+            background: #eef4ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe
+        }
+
+        .option-box {
+            background: #f8fbff;
+            border: 1px solid #dbeafe;
+            border-radius: 18px;
+            padding: 13px;
+            margin-top: 14px
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .check-row input {
+            width: auto;
+            margin: 0
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0
+        }
+
+        .tab {
+            width: auto;
+            margin: 0;
+            padding: 10px 15px;
+            border-radius: 999px;
+            background: #f1f5ff;
+            color: #334155;
+            border: 1px solid #dbeafe;
+            font-size: 14px
+        }
+
+        .tab.active {
+            color: white;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue))
+        }
+
+        .result {
+            border-left: 6px solid var(--purple);
+            background: linear-gradient(135deg, #fff7fb, #f5f3ff, #eff6ff);
+            border-radius: 18px;
+            padding: 17px;
+            line-height: 1.75;
+            margin-top: 15px
+        }
+
+        .success {
+            border-left-color: var(--green);
+            background: #ecfdf5
+        }
+
+        .warning {
+            border-left-color: var(--orange);
+            background: #fff7ed
+        }
+
+        .error {
+            border-left-color: var(--red);
+            background: #fef2f2
+        }
+
+        canvas {
+            width: 100%;
+            height: auto;
+            background: #fbfdff;
+            border: 1px solid var(--line);
+            border-radius: 22px
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px
+        }
+
+        .legend span {
+            font-size: 14px;
+            padding: 7px 11px;
+            border-radius: 999px;
+            font-weight: 800;
+            background: #eef4ff;
+            color: #1e40af
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px
+        }
+
+        @media(max-width:900px) {
+            .summary-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:560px) {
+            .summary-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .summary-card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 18px
+        }
+
+        .summary-card:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue))
+        }
+
+        .summary-card b {
+            color: #334155
+        }
+
+        .summary-card span {
+            display: block;
+            margin-top: 8px;
+            color: #0f172a;
+            font-weight: 700;
+            word-break: break-word
+        }
+
+        .table-wrap {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px
+        }
+
+        th {
+            text-align: left;
+            color: #475569;
+            padding: 8px 12px
+        }
+
+        td {
+            background: #f8fbff;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 12px;
+            vertical-align: top;
+            line-height: 1.55
+        }
+
+        td:first-child {
+            border-left: 1px solid #e2e8f0;
+            border-radius: 14px 0 0 14px;
+            font-weight: 800;
+            color: #1e40af
+        }
+
+        td:last-child {
+            border-right: 1px solid #e2e8f0;
+            border-radius: 0 14px 14px 0
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px
+        }
+
+        @media(max-width:900px) {
+            .tool-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .formula {
+            background: linear-gradient(135deg, #fff7fb, #f5f3ff, #eff6ff);
+            color: #0f172a;
+            border: 1px solid #dbeafe;
+            border-left: 6px solid #7c3aed;
+            border-radius: 22px;
+            padding: 20px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.85;
+            overflow-x: auto;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, .06);
+        }
+
+        .formula b {
+            color: #1e40af;
+        }
+
+        .credits {
+            background: linear-gradient(135deg, #fff5fb, #f5f3ff, #eff6ff);
+            border: 1px solid #e9d5ff
+        }
+
+        .credits ul {
+            line-height: 1.9;
+            margin-bottom: 0
+        }
+
+        footer {
+            text-align: center;
+            padding: 34px;
+            color: #64748b
+        }
+        .right-panel {
+            display: grid;
+            gap: 24px;
+        }
+
+        .formula-card {
+            margin-bottom: 0;
+        }
+
+        .report-button {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ec4899, #7c3aed, #2563eb);
+            color: white;
+        }
+
+        .report-button:hover {
+            filter: brightness(.96);
+        }
+
+        @media (max-width: 900px) {
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                width: 100%;
+                flex: 1 1 100%;
+                order: 3;
+            }
+
+            .nav-links {
+                margin-left: 0;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+        }
+
+        .final-report-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .final-report-row .report-button {
+            margin-top: 0;
+        }
+
+        @media (max-width: 1000px) {
+            .graph-summary .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .graph-summary {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .graph-summary h2 {
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .graph-summary .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 1000px) {
+            .graph-summary .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+.accuracy-note {
+  margin-top: 14px;
+  padding: 13px 15px;
+  border-radius: 16px;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+  color: #475569;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="logo">CalcuCS</div>
+            <div class="search-box"><input id="searchInput" oninput="searchSection()" placeholder="Search"></div>
+            <div class="nav-links"><a href="#home">Home</a><a href="#analyzer">Analyzer</a><a href="#results">Results</a><a href="#tools">Tools</a><a href="#formulas">Formulas</a><a href="#documentation">Written Report</a>
+                <a href="#credits">Created By</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero" id="home">
+        <div class="hero-grid">
+            <div><span class="badge">Math 2A + BSCS-2A</span>
+                <h1>CalcuCS: <span>Calculus Computing System</span></h1>
+                <p>CalcuCS is a web-based Calculus application that connects Calculus and Computer Science. It allows users to process mathematical expressions, functions, estimate limits, check continuity, and compute derivatives through a browser-based interface.</p>
+                <div class="hero-actions"><a class="primary-link" href="#analyzer">Start Analyzing</a><a class="secondary-link" href="#formulas">View Formulas</a></div>
+            </div>
+            <div class="hero-panel">
+                <h3>Application Features</h3>
+                <div class="panel-item"><b>Function Analysis</b><span>Values, graph, zero/s, domain and range</span></div>
+                <div class="panel-item"><b>Limits and Continuity</b><span>Left-hand limit estimate, right-hand limit, and continuity result</span></div>
+                <div class="panel-item"><b>Derivative Analysis</b><span>Derivative, slope, and tangent line behavior</span></div>
+                <div class="panel-item"><b>CS Integration</b><span>Uses programming to process and compute expressions</span></div>
+            </div>
+        </div>
+    </section>
+    <div class="container">
+        <section class="card">
+            <h2>Overview</h2>
+            <p><b>CalcuCS</b> stands for <b>Calculus Computing System</b>. It is a browser-based application created for Math 2A. The project applies Computer Science concepts by reading, interpreting, and computing mathematical expressions using HTML, CSS, and JavaScript. It helps analyze functions, limits, continuity, derivatives, tangent lines, and function behavior.</p>
+        </section>
+        
+        <section id="analyzer" class="app-grid">
+            <div class="card">
+                <h2>Main Analyzer</h2><label>Type function f(x):</label><input id="fx" value="x^2 - 4x - 5" placeholder="Example: x^2 - 4x - 5">
+                <div class="help">Best supported examples: <b>x^2 - 4x - 5</b>, <b>x^3 - 3x</b>, <b>x^10 - 4x</b>, <b>sin(x)</b>, <b>cos(x)</b>, <b>tan(x)</b>, <b>sqrt(x)</b>, <b>ln(x)</b>, and <b>e^x</b>.</div><label>Quick examples:</label>
+                <div class="example-grid"><button onclick="setExample('x^2 - 4x - 5', 1)">Quadratic</button><button onclick="setExample('x^3 - 3x', 1)">Cubic</button><button onclick="setExample('sin(x)', 1.57)">Sine</button><button onclick="setExample('x^10 - 4x', 1)">Higher Power</button></div>
+                <div class="option-box">
+                    <div class="check-row"><input type="checkbox" id="usePoint" checked onchange="togglePoint()"><label for="usePoint">Analyze at a specific x-value</label></div>
+                </div>
+                <div id="pointArea"><label>Enter x-value a:</label><input id="xval" type="number" value="1" step="0.1"></div><label>Derivative order to show:</label><select id="order" onchange="analyze()">
+                    <option value="1">1st derivative</option>
+                    <option value="2">Up to 2nd derivative</option>
+                    <option value="3">Up to 3rd derivative</option>
+                    <option value="4">Up to 4th derivative</option>
+                </select><button onclick="analyze()">Analyze Function</button>
+                <div class="tabs"><button class="tab active" onclick="setMode('overall',this)">Overall</button><button class="tab" onclick="setMode('function',this)">Function</button><button class="tab" onclick="setMode('limit',this)">Limit</button><button class="tab" onclick="setMode('derivative',this)">Derivative</button></div>
+                <div id="mainResult" class="result">Enter a function and click Analyze Function.</div>
+            </div>
+            <div class="right-panel">
+                
+                <div class="card formula-card" id="formulas">
+                    <h2>Formula Guide</h2>
+                    <div class="formula">Function value: f(a)<br>Left-hand limit estimate: lim f(x) as x → a⁻ ≈ f(a - h)<br>Right-hand limit estimate: lim f(x) as x → a⁺ ≈ f(a + h)<br>Continuity at x = a: f(a) exists, lim f(x) exists, and lim f(x) = f(a)<br>Numerical derivative: f'(a) ≈ [f(a + h) - f(a)] / h<br>Tangent line: y - f(a) = f'(a)(x - a)<br>Power rule: d/dx(xⁿ) = nxⁿ⁻¹<br>Mean Value Theorem: f'(c) = [f(b)-f(a)] / (b-a)<br>Implicit differentiation: dy/dx = -Fₓ / Fᵧ</div>
+
+<div class="accuracy-note">
+  <b>Accuracy Note:</b>
+  CalcuCS uses numerical estimation for limits, zeros, range, domain notes, and slope at a selected point.
+</div>
+
+                </div>
+                <div class="card">
+                    <h2>Graph Visualizer</h2><canvas id="graph" width="820" height="540"></canvas>
+                    <div class="legend"><span>Blue: Function Graph</span><span>Purple: Zero/s</span><span>Red: Selected Point</span><span>Green: Tangent Line</span></div>
+
+                    
+                    <div class="graph-summary" id="results">
+                        <h2>Summary</h2>
+
+                        <div class="summary-grid">
+                            <div class="summary-card">
+                                <b>Function</b>
+                                <span id="sumF">—</span>
+                            </div>
+
+                            <div class="summary-card">
+                                <b>Domain Note</b>
+                                <span id="sumDomain">—</span>
+                            </div>
+
+                            <div class="summary-card">
+                                <b>Derivative</b>
+                                <span id="sumD">—</span>
+                            </div>
+
+                            <div class="summary-card">
+                                <b>Continuity</b>
+                                <span id="sumC">—</span>
+                            </div>
+
+                            <div class="summary-card">
+                                <b>Behavior</b>
+                                <span id="sumB">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </section>
+    <section class="card">
+        <h2 id="analysisTitle">Detailed Analysis</h2>
+        <div id="analysisTable" class="table-wrap"></div>
+    </section>
+    <section id="tools" class="tool-grid">
+        <div class="card" data-keywords="derivative answer">
+            <h2>Derivative Result Generator</h2>
+            <p class="help">This tool gives the computed derivative directly.</p><button onclick="generateDerivative()">Generate Derivative Answer</button>
+            <div id="derivativeOnly" class="result">Derivative answer will appear here.</div>
+        </div>
+        <div class="card" data-keywords="function operations">
+            <h2>Function Operations</h2>
+            <p class="help">Compute f + g, f - g, f × g, f / g, and f(g(x)).</p><label>Type g(x):</label><input id="gx" value="x + 2"><button onclick="functionOperations()">Show Operations</button>
+            <div id="operationsResult" class="result">Function operation results will appear here.</div>
+        </div>
+    </section>
+    <section class="tool-grid">
+        <div class="card" data-keywords="rolle mean value theorem">
+            <h2>Rolle’s / Mean Value Theorem</h2><label>Interval start a:</label><input id="intervalA" type="number" value="-1" step="0.1"><label>Interval end b:</label><input id="intervalB" type="number" value="3" step="0.1"><button onclick="theoremChecker()">Check Theorem</button>
+            <div id="theoremResult" class="result">Theorem results will appear here.</div>
+        </div>
+        <div class="card" data-keywords="implicit differentiation">
+            <h2>Implicit Differentiation</h2><label>Equation:</label><input id="implicitEq" value="x^2 + y^2 = 25"><button onclick="implicitHelper()">Differentiate</button>
+            <div id="implicitResult" class="result">Implicit derivative will appear here.</div>
+        </div>
+    </section>
+
+    
+    <section class="card" id="documentation">
+        <h2>Documentation / Report (Written Report)</h2>
+
+        <p>
+            This section is intended for the written documentation of the project, including the project description,
+            Calculus concepts applied, screenshots, references, and source code information.
+        </p>
+
+        <div class="final-report-row">
+            <b>Final Written Report:</b>
+
+            <a href="https://docs.google.com/document/d/1lBdciARJffaeEEa5kH7scrKPD7Hmt2rWs4NFq1gdBRU/edit?usp=sharing" target="_blank" class="report-button">
+                Open Written Report
+            </a>
+        </div>
+    </section>
+
+    
+    <section class="card credits" id="credits">
+        <h2>Created By</h2>
+        <p><b>BSCS-2A</b></p>
+        <p><b>Group Members:</b></p>
+        <ul>
+            <li>Jazelle Chloe C. Guillermo</li>
+            <li>Chrissa Camille T. Loyola</li>
+            <li>Hime M. Nakaoka</li>
+            <li>Denisse V. Rodriguez</li>
+        </ul>
+    </section>
+    </div>
+    <footer>CalcuCS | Math 2A Course Final Output | Guillermo, Loyola, Nakaoka, Rodriguez | BSCS-2A | 2026</footer>
+    <script>
+        let mode = "overall",
+            currentFunction = null;
+
+        function cleanSpaces(t) {
+            return t.replace(/\s+/g, "").toLowerCase()
+        }
+
+        function displayMath(t) {
+            if (!t) return t;
+            let s = String(t);
+            s = s.replace(/\*\*/g, "^").replace(/\s*\*\s*/g, "").replace(/\+\s*-/g, " - ").replace(/-\s*-/g, " + ").replace(/\+\s*/g, " + ").replace(/\s+/g, " ").replace(/1x/g, "x").replace(/-1x/g, "-x").replace(/log\(/g, "ln(");
+            return s.trim()
+        }
+
+        function normalize(expr) {
+            let e = expr.toLowerCase();
+            e = e.replace(/sin\s*x/g, "sin(x)").replace(/cos\s*x/g, "cos(x)").replace(/tan\s*x/g, "tan(x)").replace(/sqrt\s*x/g, "sqrt(x)").replace(/ln\s*x/g, "log(x)").replace(/e\^x/g, "exp(x)").replace(/ln\(/g, "log(").replace(/\s+/g, "").replace(/(\d)(x)/g, "$1*$2").replace(/\^/g, "**").replace(/sin\(/g, "Math.sin(").replace(/cos\(/g, "Math.cos(").replace(/tan\(/g, "Math.tan(").replace(/sqrt\(/g, "Math.sqrt(").replace(/log\(/g, "Math.log(").replace(/exp\(/g, "Math.exp(").replace(/pi/g, "Math.PI");
+            return e
+        }
+
+        function compile() {
+            let raw = document.getElementById("fx").value,
+                js = normalize(raw);
+            currentFunction = new Function("x", "return " + js + ";");
+            let test = currentFunction(1);
+            if (typeof test !== "number" || isNaN(test)) throw new Error("Please check the function format.")
+        }
+
+        function f(x) {
+            try {
+                let y = currentFunction(x);
+                return isFinite(y) ? y : NaN
+            } catch {
+                return NaN
+            }
+        }
+
+        function fmt(n) {
+            if (isNaN(n)) return "undefined";
+            if (Math.abs(n) > 999999) return n.toExponential(4);
+            return Number(n).toFixed(4)
+        }
+
+        function derivativeAt(x) {
+            let h = .0001,
+                y1 = f(x),
+                y2 = f(x + h);
+            if (isNaN(y1) || isNaN(y2)) return NaN;
+            return (y2 - y1) / h
+        }
+
+        function secondAt(x) {
+            let h = .001,
+                y1 = f(x - h),
+                y2 = f(x),
+                y3 = f(x + h);
+            if (isNaN(y1) || isNaN(y2) || isNaN(y3)) return NaN;
+            return (y1 - 2 * y2 + y3) / (h * h)
+        }
+
+        function symbolicDerivativeOnce(expr) {
+            let raw = cleanSpaces(expr);
+            if (raw === "sin(x)" || raw === "sinx") return "cos(x)";
+            if (raw === "cos(x)" || raw === "cosx") return "-sin(x)";
+            if (raw === "tan(x)" || raw === "tanx") return "sec^2(x)";
+            if (raw === "sqrt(x)" || raw === "sqrtx") return "1/(2sqrt(x))";
+            if (raw === "ln(x)" || raw === "log(x)" || raw === "lnx" || raw === "logx") return "1/x";
+            if (raw === "e^x" || raw === "exp(x)" || raw === "expx") return "e^x";
+            let polynomial = raw;
+            if (!/^[0-9x+\-.*^()]+$/.test(polynomial)) return "Use point analysis for numerical derivative.";
+            polynomial = polynomial.replace(/-/g, "+-");
+            let terms = polynomial.split("+").filter(t => t !== ""),
+                answers = [];
+            for (let term of terms) {
+                let sign = 1;
+                if (term[0] === "-") {
+                    sign = -1;
+                    term = term.substring(1)
+                }
+                if (!term.includes("x")) continue;
+                term = term.replace("*", "");
+                let coefficient = 1,
+                    power = 1;
+                if (term.includes("x^")) {
+                    let parts = term.split("x^");
+                    let coeff = parts[0];
+                    coefficient = coeff === "" ? 1 : parseFloat(coeff);
+                    power = parseFloat(parts[1])
+                } else {
+                    let coeff = term.replace("x", "");
+                    coefficient = coeff === "" ? 1 : parseFloat(coeff);
+                    power = 1
+                }
+                if (isNaN(coefficient) || isNaN(power)) return "Use point analysis for numerical derivative.";
+                coefficient *= sign;
+                let newCoefficient = coefficient * power,
+                    newPower = power - 1;
+                if (newPower === 0) answers.push(String(newCoefficient));
+                else if (newPower === 1) answers.push(newCoefficient + "x");
+                else answers.push(newCoefficient + "x^" + newPower)
+            }
+            if (answers.length === 0) return "0";
+            return displayMath(answers.join(" + "))
+        }
+
+        function derivativeList() {
+            let order = parseInt(document.getElementById("order").value),
+                original = document.getElementById("fx").value,
+                list = [],
+                current = original;
+            for (let i = 1; i <= order; i++) {
+                current = symbolicDerivativeOnce(current);
+                list.push(current);
+                if (current.includes("Use point analysis")) break
+            }
+            return list
+        }
+
+        function derivativeHTML(list) {
+            let labels = ["f'(x)", "f''(x)", "f'''(x)", "f''''(x)"];
+            return list.map((d, i) => "<b>" + labels[i] + " =</b> " + displayMath(d)).join("<br>")
+        }
+
+        function estimateDomain() {
+            let raw = document.getElementById("fx").value.toLowerCase().replace(/\s+/g, "");
+            let notes = [];
+
+            if (raw.includes("/x") || raw.includes("1/x")) {
+                notes.push("x ≠ 0");
+            }
+
+            let denominatorMatches = raw.match(/\/\(([^)]+)\)/g);
+            if (denominatorMatches) {
+                notes.push("Denominator must not be equal to 0");
+            }
+
+            if (raw.includes("sqrt(")) {
+                notes.push("Expression inside the square root must be ≥ 0");
+            }
+
+            if (raw.includes("ln(") || raw.includes("log(")) {
+                notes.push("Expression inside ln/log must be > 0");
+            }
+
+            if (notes.length === 0) {
+                return "All real numbers, based on the supported function input";
+            }
+
+            return notes.join("; ");
+        }
+
+        
+function findZeros(){
+  let zeros = [];
+  let step = 0.05;
+  let tolerance = 0.02;
+
+  let previousX = -10;
+  let previousY = f(previousX);
+
+  for(let x = -10 + step; x <= 10; x += step){
+    let y = f(x);
+
+    if(!isNaN(previousY) && !isNaN(y)){
+      if(Math.abs(y) < tolerance){
+        zeros.push(x);
+      }
+
+      if(previousY * y < 0){
+        let left = previousX;
+        let right = x;
+
+        for(let i = 0; i < 25; i++){
+          let mid = (left + right) / 2;
+          let midY = f(mid);
+
+          if(isNaN(midY)){
+            break;
+          }
+
+          if(f(left) * midY <= 0){
+            right = mid;
+          }else{
+            left = mid;
+          }
+        }
+
+        zeros.push((left + right) / 2);
+      }
+    }
+
+    previousX = x;
+    previousY = y;
+  }
+
+  let cleaned = [];
+
+  for(let z of zeros){
+    if(Math.abs(z) < 0.15){
+      z = 0;
+    }
+
+    let rounded = Math.round(z * 100) / 100;
+
+    if(!cleaned.some(value => Math.abs(value - rounded) < 0.25)){
+      cleaned.push(rounded);
+    }
+  }
+
+  cleaned.sort((a, b) => a - b);
+
+  return cleaned;
+}
+
+
+        function estimateRange() {
+            let min = Infinity,
+                max = -Infinity;
+            for (let x = -10; x <= 10; x += .05) {
+                let y = f(x);
+                if (!isNaN(y)) {
+                    min = Math.min(min, y);
+                    max = Math.max(max, y)
+                }
+            }
+            if (min === Infinity) return "Cannot be estimated.";
+            return "Approximately [" + fmt(min) + ", " + fmt(max) + "] for x from -10 to 10"
+        }
+
+        function setMode(m, btn) {
+            mode = m;
+            document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            analyze()
+        }
+
+        function setExample(expr, x) {
+            document.getElementById("fx").value = expr;
+            document.getElementById("xval").value = x;
+            analyze()
+        }
+
+        function togglePoint() {
+            document.getElementById("pointArea").style.display = document.getElementById("usePoint").checked ? "block" : "none";
+            analyze()
+        }
+
+        function analyze() {
+            let result = document.getElementById("mainResult"),
+                table = document.getElementById("analysisTable"),
+                title = document.getElementById("analysisTitle"),
+                usePoint = document.getElementById("usePoint").checked,
+                x = parseFloat(document.getElementById("xval").value);
+            try {
+                compile()
+            } catch (error) {
+                result.className = "result error";
+                result.innerHTML = error.message;
+                table.innerHTML = "";
+                return
+            }
+            if (usePoint && isNaN(x)) {
+                result.className = "result error";
+                result.innerHTML = "Please enter a valid x-value or turn off point analysis.";
+                return
+            }
+            let data = {
+                usePoint,
+                x,
+                zeros: findZeros(),
+                range: estimateRange(),
+                domain: estimateDomain(),
+                derivatives: derivativeList()
+            };
+            if (usePoint) {
+                data.fx = f(x);
+                data.left = f(x - .0001);
+                data.right = f(x + .0001);
+                data.slope = derivativeAt(x);
+                data.second = secondAt(x);
+                data.limitExists = !isNaN(data.left) && !isNaN(data.right) && Math.abs(data.left - data.right) < .05;
+                data.continuous = data.limitExists && !isNaN(data.fx) && Math.abs(((data.left + data.right) / 2) - data.fx) < .05;
+                data.contText = data.continuous ? "Appears continuous at this point." : "May not be continuous at this point.";
+                if (isNaN(data.slope)) data.behavior = "Derivative cannot be estimated.";
+                else if (data.slope > .05) data.behavior = "Increasing at this point.";
+                else if (data.slope < -.05) data.behavior = "Decreasing at this point.";
+                else data.behavior = "Almost zero slope; possible turning point."
+            }
+            updateSummary(data);
+            if (mode === "overall") showOverall(data, result, table, title);
+            if (mode === "function") showFunction(data, result, table, title);
+            if (mode === "limit") showLimit(data, result, table, title);
+            if (mode === "derivative") showDerivative(data, result, table, title);
+            drawGraph(data)
+        }
+
+        function updateSummary(data) {
+            document.getElementById("sumF").innerHTML = "f(x) = " + document.getElementById("fx").value;
+            document.getElementById("sumDomain").innerHTML = data.domain || "—";
+            document.getElementById("sumD").innerHTML = data.derivatives[0] || "—";
+            document.getElementById("sumC").innerHTML = data.usePoint ? data.contText : "Needs x-value";
+            document.getElementById("sumB").innerHTML = data.usePoint ? data.behavior : "Needs x-value"
+        }
+
+        function rows(items) {
+            let html = "<table><tr><th>Topic</th><th>Result</th><th>Explanation</th></tr>";
+            items.forEach(item => {
+                html += "<tr><td>" + item[0] + "</td><td>" + item[1] + "</td><td>" + item[2] + "</td></tr>"
+            });
+            return html + "</table>"
+        }
+
+        function showOverall(data, result, table, title) {
+            title.innerHTML = "Overall Analysis";
+            result.className = data.usePoint ? (data.continuous ? "result success" : "result warning") : "result success";
+            result.innerHTML = "<b>Overall Result</b><br><b>Function:</b> f(x) = " + document.getElementById("fx").value + "<br><b>Derivative/s:</b><br>" + derivativeHTML(data.derivatives) + "<br><b>Domain Note:</b> " + data.domain +
+                "<br><b>Estimated Zero/s:</b> " + (data.zeros.length ? data.zeros.join(", ") : "No visible zero found") + "<br><b>Estimated range:</b> " + data.range + (data.usePoint ? "<br><b>f(" + data.x + "):</b> " + fmt(data.fx) + "<br><b>Continuity:</b> " + data.contText + "<br><b>Slope:</b> " + fmt(data.slope) + "<br><b>Behavior:</b> " + data.behavior : "<br><b>Point analysis:</b> turned off.");
+            table.innerHTML = rows([
+                ["Function", "f(x) = " + document.getElementById("fx").value, "The mathematical expression being analyzed."],
+                ["Derivative/s", derivativeHTML(data.derivatives), "Shows rate of change and higher-order derivatives."],
+                ["Domain", data.domain, "A domain note based on common restrictions detected by the website."],
+                ["Zero/s", data.zeros.length ? data.zeros.join(", ") : "No visible zero found", "Estimated x-values where f(x)=0 within the visible graph window."],
+                ["Estimated Range", data.range, "Estimated y-values within the visible graph window."],
+                ["Point Analysis", data.usePoint ? "x = " + data.x : "Not used", "Used for limit, continuity, slope, and tangent line."]
+            ])
+        }
+
+        function showFunction(data, result, table, title) {
+            title.innerHTML = "Function and Graph Analysis";
+            result.className = "result success";
+            result.innerHTML = "<b>Function Result</b><br><b>Function:</b> f(x) = " + document.getElementById("fx").value + "<br><b>Domain Note:</b> " + data.domain +
+                "<br><b>Estimated Zero/s:</b> " + (data.zeros.length ? data.zeros.join(", ") : "No visible zero found") + "<br><b>Estimated range:</b> " + data.range + (data.usePoint ? "<br><b>f(" + data.x + "):</b> " + fmt(data.fx) : "");
+            table.innerHTML = rows([
+                ["Graph", "Blue curve", "The visual representation of the function."],
+                ["Zero/s", data.zeros.length ? data.zeros.join(", ") : "No visible zero found", "x-intercepts where the function equals zero."],
+                ["Domain", data.domain, "A domain note based on common restrictions detected by the website."],
+                ["Estimated Range", data.range, "Estimated y-values shown from x = -10 to x = 10."]
+            ])
+        }
+
+        function showLimit(data, result, table, title) {
+            title.innerHTML = "Limits and Continuity Analysis";
+            if (!data.usePoint) {
+                result.className = "result warning";
+                result.innerHTML = "<b>Limit and Continuity</b><br>Turn on x-value mode because limits and continuity are checked at a specific point.";
+                table.innerHTML = rows([
+                    ["Status", "No x-value selected", "Limits require a target x-value."]
+                ]);
+                return
+            }
+            result.className = data.continuous ? "result success" : "result warning";
+            result.innerHTML = "<b>Limit and Continuity Result</b><br><b>Left-hand limit estimate:</b> " + fmt(data.left) + "<br><b>Right-hand limit estimate:</b> " + fmt(data.right) + "<br><b>f(" + data.x + "):</b> " + fmt(data.fx) + "<br><b>Conclusion:</b> " + data.contText;
+            table.innerHTML = rows([
+                ["Left-hand Limit", fmt(data.left), "Value approached from the left side."],
+                ["Right-hand Limit", fmt(data.right), "Value approached from the right side."],
+                ["Function Value", fmt(data.fx), "Actual value of the function at x."],
+                ["Continuity", data.contText, "Continuous if the limit exists and equals the function value."]
+            ])
+        }
+
+        function showDerivative(data, result, table, title) {
+            title.innerHTML = "Derivative Analysis";
+            result.className = "result success";
+            if (!data.usePoint) {
+                result.innerHTML = "<b>Derivative Result</b><br>" + derivativeHTML(data.derivatives) + "<br><b>Note:</b> Turn on x-value mode to show slope, tangent line, and increasing/decreasing behavior.";
+                table.innerHTML = rows([
+                    ["General Derivative/s", derivativeHTML(data.derivatives), "Derivative functions without substituting x."],
+                    ["Point Slope", "Not used", "Needs x-value mode."]
+                ]);
+                return
+            }
+            result.innerHTML = "<b>Derivative Result</b><br>" + derivativeHTML(data.derivatives) + "<br><b>Numerical slope:</b> f'(" + data.x + ") ≈ " + fmt(data.slope) + "<br><b>Tangent line:</b> y - " + fmt(data.fx) + " = " + fmt(data.slope) + "(x - " + data.x + ")<br><b>Interpretation:</b> " + data.behavior;
+            table.innerHTML = rows([
+                ["General Derivative/s", derivativeHTML(data.derivatives), "Derivative before substitution."],
+                ["Numerical Derivative", "f'(" + data.x + ") ≈ " + fmt(data.slope), "Slope of the tangent line."],
+                ["Tangent Line", "y - " + fmt(data.fx) + " = " + fmt(data.slope) + "(x - " + data.x + ")", "Line touching the graph at the selected point."],
+                ["Behavior", data.behavior, "Positive slope means increasing; negative slope means decreasing."]
+            ])
+        }
+
+        function generateDerivative() {
+            let box = document.getElementById("derivativeOnly");
+            try {
+                compile();
+                let list = derivativeList();
+                box.className = "result success";
+                box.innerHTML = "<b>Computed Derivative Answer</b><br>" + derivativeHTML(list)
+            } catch {
+                box.className = "result error";
+                box.innerHTML = "Please check the function format."
+            }
+        }
+
+        function functionOperations() {
+            let box = document.getElementById("operationsResult"),
+                fexpr = document.getElementById("fx").value,
+                gexpr = document.getElementById("gx").value;
+            box.className = "result success";
+            box.innerHTML = "<b>Function Operations</b><br><b>(f + g)(x):</b> (" + fexpr + ") + (" + gexpr + ")<br><b>(f - g)(x):</b> (" + fexpr + ") - (" + gexpr + ")<br><b>(f × g)(x):</b> (" + fexpr + ")(" + gexpr + ")<br><b>(f / g)(x):</b> (" + fexpr + ") / (" + gexpr + ")<br><b>(f ∘ g)(x):</b> f(" + gexpr + ")"
+        }
+
+        function theoremChecker() {
+            let box = document.getElementById("theoremResult");
+            try {
+                compile();
+                let a = parseFloat(document.getElementById("intervalA").value),
+                    b = parseFloat(document.getElementById("intervalB").value);
+                if (isNaN(a) || isNaN(b) || a >= b) throw new Error();
+                let fa = f(a),
+                    fb = f(b),
+                    average = (fb - fa) / (b - a),
+                    rolle = Math.abs(fa - fb) < .05,
+                    candidates = [];
+                for (let x = a + .01; x < b; x += (b - a) / 500) {
+                    let slope = derivativeAt(x),
+                        target = rolle ? 0 : average;
+                    if (!isNaN(slope) && Math.abs(slope - target) < .05) {
+                        let r = Math.round(x * 100) / 100;
+                        if (!candidates.some(v => Math.abs(v - r) < .15)) candidates.push(r)
+                    }
+                }
+                box.className = "result success";
+                box.innerHTML = "<b>Theorem Result</b><br><b>f(a):</b> " + fmt(fa) + "<br><b>f(b):</b> " + fmt(fb) + "<br><b>Average slope:</b> " + fmt(average) + "<br><b>Rolle’s condition f(a)=f(b):</b> " + (rolle ? "Satisfied approximately." : "Not satisfied.") + "<br><b>Estimated c-value/s:</b> " + (candidates.length ? candidates.join(", ") : "No c-value found in this graph window.")
+            } catch {
+                box.className = "result error";
+                box.innerHTML = "Please check interval values."
+            }
+        }
+
+        function implicitHelper() {
+            let box = document.getElementById("implicitResult");
+            box.className = "result warning";
+            box.innerHTML = "<b>Implicit Differentiation Guide</b><br>For equations such as <b>x² + y² = 25</b>:<br>Differentiate both sides with respect to x:<br><b>2x + 2y(dy/dx) = 0</b><br>Solve for dy/dx:<br><b>dy/dx = -x/y</b>"
+        }
+
+        function drawGraph(data) {
+            let canvas = document.getElementById("graph"),
+                ctx = canvas.getContext("2d"),
+                w = canvas.width,
+                h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            let xMin = -10,
+                xMax = 10,
+                yMin = -10,
+                yMax = 10;
+
+            function cx(x) {
+                return (x - xMin) / (xMax - xMin) * w
+            }
+
+            function cy(y) {
+                return h - (y - yMin) / (yMax - yMin) * h
+            }
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 1;
+            ctx.font = "12px Arial";
+            ctx.fillStyle = "#475569";
+            for (let i = xMin; i <= xMax; i++) {
+                ctx.beginPath();
+                ctx.moveTo(cx(i), 0);
+                ctx.lineTo(cx(i), h);
+                ctx.stroke();
+                if (i !== 0) ctx.fillText(i, cx(i) - 6, cy(0) + 16)
+            }
+            for (let j = yMin; j <= yMax; j++) {
+                ctx.beginPath();
+                ctx.moveTo(0, cy(j));
+                ctx.lineTo(w, cy(j));
+                ctx.stroke();
+                if (j !== 0) ctx.fillText(j, cx(0) + 6, cy(j) + 4)
+            }
+            ctx.strokeStyle = "#0f172a";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx(xMin), cy(0));
+            ctx.lineTo(cx(xMax), cy(0));
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(cx(0), cy(yMin));
+            ctx.lineTo(cx(0), cy(yMax));
+            ctx.stroke();
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "bold 14px Arial";
+            ctx.fillText("x-axis", w - 55, cy(0) - 8);
+            ctx.fillText("y-axis", cx(0) + 8, 18);
+            ctx.strokeStyle = "#2563eb";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            let started = false;
+            for (let px = 0; px <= w; px++) {
+                let x = xMin + (px / w) * (xMax - xMin),
+                    y = f(x);
+                if (isNaN(y) || y < yMin || y > yMax) {
+                    started = false;
+                    continue
+                }
+                if (!started) {
+                    ctx.moveTo(cx(x), cy(y));
+                    started = true
+                } else ctx.lineTo(cx(x), cy(y))
+            }
+            ctx.stroke();
+            for (let z of data.zeros) {
+                let y = f(z);
+                if (!isNaN(y) && y >= yMin && y <= yMax) {
+                    ctx.fillStyle = "#7e22ce";
+                    ctx.beginPath();
+                    ctx.arc(cx(z), cy(y), 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillText("zero", cx(z) + 8, cy(y) - 8)
+                }
+            }
+            if (data.usePoint && !isNaN(data.fx) && !isNaN(data.slope) && data.fx >= yMin && data.fx <= yMax) {
+                ctx.fillStyle = "#dc2626";
+                ctx.beginPath();
+                ctx.arc(cx(data.x), cy(data.fx), 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.font = "bold 13px Arial";
+                ctx.fillText("selected point", cx(data.x) + 8, cy(data.fx) - 8);
+                let x1 = data.x - 3,
+                    x2 = data.x + 3,
+                    y1 = data.fx + data.slope * (x1 - data.x),
+                    y2 = data.fx + data.slope * (x2 - data.x);
+                ctx.strokeStyle = "#16a34a";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(cx(x1), cy(y1));
+                ctx.lineTo(cx(x2), cy(y2));
+                ctx.stroke();
+                ctx.fillStyle = "#16a34a";
+                ctx.fillText("tangent / slope", cx(x2) - 85, cy(y2) - 8)
+            }
+        }
+
+        function searchSection() {
+            let q = document.getElementById("searchInput").value.toLowerCase();
+            if (!q) return;
+            if (q.includes("derivative")) document.getElementById("tools").scrollIntoView({
+                behavior: "smooth"
+            });
+            else if (q.includes("limit") || q.includes("graph")) document.getElementById("analyzer").scrollIntoView({
+                behavior: "smooth"
+            });
+            else if (q.includes("formula")) document.getElementById("formulas").scrollIntoView({
+                behavior: "smooth"
+            })
+        }
+        togglePoint();
+    </script>
+</body>
+
+</html>
